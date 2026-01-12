@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Perpustakaan Digital</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-book"></i> Perpustakaan Digital</h1>
+            <p>Sistem manajemen perpustakaan modern</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="stats-grid" id="statsContainer">
+                <!-- Statistik akan diisi oleh JavaScript -->
+            </div>
+        </div>
+
+        <main>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="books"><i class="fas fa-book"></i> Buku</button>
+                <button class="tab-btn" data-tab="loans"><i class="fas fa-exchange-alt"></i> Peminjaman</button>
+                <button class="tab-btn" data-tab="members"><i class="fas fa-users"></i> Anggota</button>
+                <button class="tab-btn" data-tab="categories"><i class="fas fa-tags"></i> Kategori</button>
+                <button class="tab-btn" data-tab="reviews"><i class="fas fa-star"></i> Ulasan</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- Tab Buku -->
+                <div id="books" class="tab-pane active">
+                    <div class="pane-header">
+                        <h2><i class="fas fa-book"></i> Daftar Buku</h2>
+                        <button class="btn btn-primary" id="addBookBtn"><i class="fas fa-plus"></i> Tambah Buku</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Judul</th>
+                                    <th>Penulis</th>
+                                    <th>ISBN</th>
+                                    <th>Tahun</th>
+                                    <th>Kategori</th>
+                                    <th>Stok</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="booksTable">
+                                <!-- Data buku akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab Peminjaman -->
+                <div id="loans" class="tab-pane">
+                    <div class="pane-header">
+                        <h2><i class="fas fa-exchange-alt"></i> Peminjaman Buku</h2>
+                        <button class="btn btn-primary" id="addLoanBtn"><i class="fas fa-plus"></i> Peminjaman Baru</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Buku</th>
+                                    <th>Anggota</th>
+                                    <th>Tgl Pinjam</th>
+                                    <th>Tgl Jatuh Tempo</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="loansTable">
+                                <!-- Data peminjaman akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab Anggota -->
+                <div id="members" class="tab-pane">
+                    <div class="pane-header">
+                        <h2><i class="fas fa-users"></i> Daftar Anggota</h2>
+                        <button class="btn btn-primary" id="addMemberBtn"><i class="fas fa-plus"></i> Tambah Anggota</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Kode Anggota</th>
+                                    <th>Nama Lengkap</th>
+                                    <th>Email</th>
+                                    <th>Telepon</th>
+                                    <th>Alamat</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membersTable">
+                                <!-- Data anggota akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab Kategori -->
+                <div id="categories" class="tab-pane">
+                    <div class="pane-header">
+                        <h2><i class="fas fa-tags"></i> Kategori Buku</h2>
+                        <button class="btn btn-primary" id="addCategoryBtn"><i class="fas fa-plus"></i> Tambah Kategori</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nama</th>
+                                    <th>Deskripsi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoriesTable">
+                                <!-- Data kategori akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab Ulasan -->
+                <div id="reviews" class="tab-pane">
+                    <div class="pane-header">
+                        <h2><i class="fas fa-star"></i> Ulasan Buku</h2>
+                        <button class="btn btn-primary" id="addReviewBtn"><i class="fas fa-plus"></i> Tambah Ulasan</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Buku</th>
+                                    <th>Nama Penilai</th>
+                                    <th>Rating</th>
+                                    <th>Komentar</th>
+                                    <th>Tanggal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reviewsTable">
+                                <!-- Data ulasan akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer>
+            <p>Sistem Perpustakaan Digital &copy; 2026 - Dibangun dengan PHP, MySQL</p>
+        </footer>
+    </div>
+
+    <!-- Modal untuk form -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
